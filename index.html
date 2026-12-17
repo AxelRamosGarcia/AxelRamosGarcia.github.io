@@ -1,620 +1,468 @@
-<!-- problem is that index.html isn't at root :/ -->
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axel Alejandro Ramos García | AI for biology and reliable agents</title>
+<meta name="description" content="Axel Alejandro Ramos García: PhD candidate in Computer Science and AI engineer in Mexico City. Neuro-symbolic models for drug resistance and LLM agents that can be trusted with real tools.">
+<meta property="og:title" content="Axel Alejandro Ramos García">
+<meta property="og:description" content="AI that reasons over biology, and agents that can be trusted with real tools.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1830'/%3E%3Cpath d='M16 5 L18.2 13.8 L27 16 L18.2 18.2 L16 27 L13.8 18.2 L5 16 L13.8 13.8 Z' fill='%23C8102E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sans@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sans@5/500.css">
+<style>
+  :root {
+    --night: #0E1830;      /* page background: deep navy sky */
+    --navy: #1B2A4A;       /* raised surfaces */
+    --star: #E9EBF0;       /* primary text, starlight */
+    --dust: #A9B1BF;       /* secondary text */
+    --rule: rgba(201, 205, 211, 0.18);
+    --mars: #C8102E;       /* accent: marks, awards, primary action */
+    --mars-light: #E9566B; /* focus ring on dark */
+    --serif: "Alegreya", Georgia, "Times New Roman", serif;
+    --sans: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+    --gutter: clamp(1.25rem, 5vw, 4rem);
+  }
 
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--star);
+    font-family: var(--sans);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
 
-    <meta property='og:title' content='Axel Alejandro Ramos García - Personal Portfolio'/>
-    <meta property='og:image' content='public/img/preview.png'/>
-    <meta property='og:description' content='software engineer | lifelong learner | cat enthusiast'/>
-    <meta property='og:url' content='https://madelinez820.github.io/'/>
+  a { color: var(--star); text-decoration-color: var(--mars); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+  a:hover { color: #fff; text-decoration-thickness: 2.5px; }
+  :focus-visible { outline: 2px solid var(--mars-light); outline-offset: 3px; border-radius: 2px; }
 
-    <title>Axel Alejandro Ramos García - Data Scientist </title>
+  .skip { position: absolute; left: -999px; top: 0; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--navy); padding: 0.5rem 0.75rem; }
 
-    <!-- Bootstrap core CSS -->
-    <link href="public/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 
-    <!-- Custom fonts for this template -->
-    <link href="public/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+  /* ---------- Header ---------- */
+  .top {
+    position: absolute; inset: 0 0 auto 0; z-index: 3;
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.75rem 2rem;
+    padding: 1.5rem var(--gutter);
+  }
+  .brand { font-family: var(--serif); font-size: 1.2rem; text-decoration: none; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+  .top nav a { color: var(--dust); text-decoration: none; font-size: 1rem; }
+  .top nav a:hover { color: var(--star); text-decoration: underline; text-decoration-color: var(--mars); }
 
-    <!-- adding a favicon -->
-    <link rel="shortcut icon" href="public/img/favicon.ico" type="image/x-icon">
-    <link rel="icon" href="public/img/favicon.ico" type="image/x-icon">
+  /* ---------- Hero: the star chart ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: min(94vh, 860px);
+    display: grid; align-items: center;
+    padding: 7rem var(--gutter) 5rem;
+  }
+  .sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-text { position: relative; z-index: 2; max-width: 34rem; }
+  h1 {
+    font-size: clamp(2.7rem, 6.2vw, 5rem);
+    line-height: 1.02; letter-spacing: -0.012em;
+    margin: 0 0 1.6rem;
+  }
+  .lede {
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(1.35rem, 2.3vw, 1.75rem); line-height: 1.32;
+    margin: 0 0 1.25rem; max-width: 27ch;
+  }
+  .intro { color: var(--dust); margin: 0 0 2rem; max-width: 46ch; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 0; }
+  .button {
+    display: inline-block; padding: 0.65rem 1.3rem; border-radius: 999px;
+    background: var(--mars); color: #fff; text-decoration: none; font-weight: 500;
+  }
+  .button:hover { background: #A50D26; color: #fff; }
 
-    <!-- Custom styles for this template -->
-    <!-- <link href="public/stylesheets/grayscale.css" rel="stylesheet"> -->
-    <link href="public/stylesheets/grayscale.min.css" rel="stylesheet">
-  </head>
+  .sky .field circle { fill: var(--star); }
+  .sky .edges line { stroke: var(--dust); stroke-width: 0.9; stroke-opacity: 0.75; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .sky .bridge { stroke: var(--mars); stroke-width: 0.9; stroke-dasharray: 3 5; stroke-opacity: 0.8; }
+  .sky .node { fill: var(--star); }
+  .sky .node.key { fill: var(--mars); }
+  .sky .label { fill: var(--dust); font-family: var(--serif); font-style: italic; font-size: 10px; }
+  .sky .label.key { fill: var(--star); }
+  .sky .asterism { fill: var(--star); fill-opacity: 0.38; font-family: var(--serif); font-style: italic; font-size: 17px; }
 
-  <body id="page-top">
+  /* One orchestrated moment: the constellations draw themselves once on load. */
+  @media (prefers-reduced-motion: no-preference) {
+    .sky .edges line { stroke-dashoffset: 1; animation: draw 1.4s ease-out forwards; animation-delay: var(--d, 0s); }
+    .sky .node, .sky .label, .sky .asterism, .sky .bridge, .sky .halo { opacity: 0; animation: appear 0.9s ease-out forwards; animation-delay: var(--d, 0.2s); }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes appear { to { opacity: 1; } }
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
-      <div class="container">
-        <a class="navbar-brand js-scroll-trigger" href="#page-top">Home</a>
-        <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-          Menu
-          <i class="fas fa-bars"></i>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#about">About Me</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#work">Work</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#projects">Projects</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#signup">Contact</a>
-            </li>
-            <li class="nav-item" id="resume-button-li"> 
-              <a id="resume-button" class="js-scroll-trigger" href="http://madelinez820.github.io/madelinezhangresume.pdf">Resume</a>
-            </li>
+  /* ---------- Sections ---------- */
+  .block { padding: 5.5rem var(--gutter); border-top: 1px solid var(--rule); }
+  .inner { max-width: 68rem; margin: 0 auto; }
+  h2 { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.1; margin: 0 0 0.75rem; }
+  .section-lede { color: var(--dust); max-width: 60ch; margin: 0 0 2.75rem; }
+
+  /* Research: a chronological list, years in the margin */
+  .papers { list-style: none; margin: 0; padding: 0; }
+  .papers > li {
+    display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 1.75rem;
+    padding: 2rem 0; border-top: 1px solid var(--rule);
+  }
+  .year { font-family: var(--serif); font-size: 1.3rem; color: var(--dust); line-height: 1.35; }
+  .papers h3 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 0.4rem; max-width: 42ch; }
+  .venue { color: var(--dust); font-style: italic; margin: 0 0 0.85rem; }
+  .award { display: inline-flex; align-items: center; gap: 0.45em; margin: 0 0 0.85rem; color: var(--star); }
+  .award svg { width: 0.95em; height: 0.95em; flex: none; }
+  .papers p { max-width: 66ch; }
+  .papers .summary { margin: 0 0 0.85rem; }
+  .links { margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  .talks { margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--rule); color: var(--dust); max-width: 66ch; }
+
+  /* Engineering: title and description side by side */
+  .work { margin: 0; }
+  .work-item {
+    display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: 0.5rem 3rem;
+    padding: 1.9rem 0; border-top: 1px solid var(--rule);
+  }
+  .work dt { font-family: var(--serif); font-size: 1.35rem; line-height: 1.3; }
+  .work dd { margin: 0; max-width: 62ch; }
+  .note { color: var(--dust); font-size: 1rem; margin: 2rem 0 0; }
+
+  /* Open-source code */
+  .repos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; }
+  .repos li { padding: 1.4rem 0; border-top: 1px solid var(--rule); }
+  .repos a { font-family: var(--serif); font-size: 1.3rem; }
+  .repos p { margin: 0.35rem 0 0; color: var(--dust); max-width: 46ch; }
+
+  /* About */
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; }
+  .facts h3 { font-size: 1.4rem; margin: 0 0 1rem; }
+  .facts ul { list-style: none; margin: 0; padding: 0; }
+  .facts li { padding: 0.7rem 0; border-top: 1px solid var(--rule); }
+  .facts .when { display: block; color: var(--dust); font-size: 1rem; }
+
+  /* Away from the keyboard: six strings */
+  .offline { margin-top: 4.5rem; }
+  .offline h3 { font-size: 1.6rem; margin: 0 0 0.6rem; }
+  .offline p { max-width: 58ch; margin: 0 0 1.5rem; }
+  .fretboard { display: flex; align-items: stretch; gap: 0.75rem; }
+  .tuning { flex: none; width: 14px; height: 132px; }
+  .tuning text { fill: var(--dust); font-family: var(--serif); font-style: italic; font-size: 13px; }
+  .strings { display: block; flex: 1 1 auto; min-width: 0; height: 132px; }
+  .strings .s { stroke: var(--dust); stroke-opacity: 0.55; transform-box: fill-box; transform-origin: center; }
+  .strings .hit { stroke: transparent; stroke-width: 14; pointer-events: stroke; }
+  @media (prefers-reduced-motion: no-preference) {
+    .strings g:hover .s { animation: pluck 0.7s ease-out; stroke: var(--star); stroke-opacity: 0.9; }
+  }
+  @keyframes pluck {
+    0% { transform: translateY(0); } 15% { transform: translateY(-2.5px); } 30% { transform: translateY(2px); }
+    45% { transform: translateY(-1.4px); } 60% { transform: translateY(1px); } 80% { transform: translateY(-0.4px); } 100% { transform: translateY(0); }
+  }
+
+  /* Footer */
+  footer { padding: 3rem var(--gutter) 3.5rem; border-top: 1px solid var(--rule); color: var(--dust); font-size: 1rem; }
+  footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 760px) {
+    .top { position: static; padding: 1.25rem var(--gutter) 0; }
+    .hero { min-height: 0; padding: 0.5rem var(--gutter) 3.5rem; display: block; }
+    .sky { position: relative; inset: auto; height: 80vw; margin: 0 calc(-1 * var(--gutter)) 1.5rem; width: calc(100% + 2 * var(--gutter)); }
+    .sky .label { font-size: 12px; }
+    .sky .asterism { font-size: 19px; }
+    .papers > li { grid-template-columns: 1fr; }
+    .year { margin-bottom: 0.4rem; }
+    .work-item { grid-template-columns: 1fr; }
+    .repos, .facts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#main">Axel Ramos García</a>
+  <nav aria-label="Main">
+    <a href="#research">Research</a>
+    <a href="#engineering">Engineering</a>
+    <a href="#code">Code</a>
+    <a href="#about">About</a>
+    <a href="cv.pdf">CV</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Hero: a star chart whose constellations are the research graph and the agent work -->
+  <section class="hero" aria-labelledby="name">
+    <svg class="sky" id="sky" viewBox="0 0 800 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="glow">
+          <stop offset="0" stop-color="#C8102E" stop-opacity="0.55"/>
+          <stop offset="1" stop-color="#C8102E" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g class="field" id="field"></g>
+
+      <g class="edges">
+        <!-- BugIQ: proteins, ontology, pathways and drugs converge on resistance -->
+        <line pathLength="1" style="--d:0.10s" x1="470" y1="170" x2="610" y2="120"/>
+        <line pathLength="1" style="--d:0.25s" x1="610" y1="120" x2="680" y2="230"/>
+        <line pathLength="1" style="--d:0.40s" x1="680" y1="230" x2="620" y2="320"/>
+        <line pathLength="1" style="--d:0.55s" x1="620" y1="320" x2="500" y2="290"/>
+        <line pathLength="1" style="--d:0.70s" x1="500" y1="290" x2="470" y2="170"/>
+        <line pathLength="1" style="--d:0.85s" x1="610" y1="120" x2="500" y2="290"/>
+        <!-- Agents: an agent, its tools, its evaluation and a human in the loop -->
+        <line pathLength="1" style="--d:1.00s" x1="560" y1="420" x2="690" y2="390"/>
+        <line pathLength="1" style="--d:1.10s" x1="560" y1="420" x2="720" y2="480"/>
+        <line pathLength="1" style="--d:1.20s" x1="690" y1="390" x2="720" y2="480"/>
+        <line pathLength="1" style="--d:1.30s" x1="560" y1="420" x2="480" y2="470"/>
+      </g>
+      <line class="bridge" style="--d:1.6s" x1="620" y1="320" x2="560" y2="420"/>
+
+      <circle class="halo" style="--d:0.9s" cx="500" cy="290" r="18" fill="url(#glow)"/>
+      <g>
+        <circle class="node" style="--d:0.2s" cx="470" cy="170" r="3.4"/>
+        <circle class="node" style="--d:0.3s" cx="610" cy="120" r="3.8"/>
+        <circle class="node" style="--d:0.45s" cx="680" cy="230" r="3.2"/>
+        <circle class="node" style="--d:0.6s" cx="620" cy="320" r="3.6"/>
+        <circle class="node key" style="--d:0.9s" cx="500" cy="290" r="4.8"/>
+        <circle class="node" style="--d:1.05s" cx="560" cy="420" r="4"/>
+        <circle class="node" style="--d:1.15s" cx="690" cy="390" r="3.2"/>
+        <circle class="node" style="--d:1.25s" cx="720" cy="480" r="3.4"/>
+        <circle class="node" style="--d:1.35s" cx="480" cy="470" r="3"/>
+      </g>
+
+      <g>
+        <text class="label" style="--d:0.5s" x="459" y="166" text-anchor="end">protein sequence</text>
+        <text class="label" style="--d:0.5s" x="621" y="114">gene ontology</text>
+        <text class="label" style="--d:0.6s" x="691" y="234">metabolic pathway</text>
+        <text class="label" style="--d:0.7s" x="631" y="331">drug structure</text>
+        <text class="label key" style="--d:1.0s" x="489" y="306" text-anchor="end">resistance</text>
+        <text class="label" style="--d:1.2s" x="548" y="413" text-anchor="end">agent</text>
+        <text class="label" style="--d:1.3s" x="700" y="386">tools via MCP</text>
+        <text class="label" style="--d:1.4s" x="731" y="484">evaluation</text>
+        <text class="label" style="--d:1.4s" x="468" y="487" text-anchor="end">human review</text>
+        <text class="asterism" style="--d:1.1s" x="575" y="232">BugIQ</text>
+        <text class="asterism" style="--d:1.5s" x="632" y="437">Agents</text>
+      </g>
+    </svg>
+
+    <div class="hero-text">
+      <h1 id="name">Axel Alejandro<br>Ramos García</h1>
+      <p class="lede">I build AI that reasons over biology, and agents that can be trusted with real tools.</p>
+      <p class="intro">PhD candidate in Computer Science at Tecnológico de Monterrey and Leibniz University Hannover, and AI engineer at ENTER Solutions in Mexico City. My model BugIQ received the IEEE TCCLS Best Paper Award at CBMS 2026.</p>
+      <p class="actions">
+        <a class="button" href="cv.pdf">Download CV</a>
+        <a href="https://github.com/AxelRamosGarcia">GitHub</a>
+        <a href="https://www.linkedin.com/in/axel-alejandro-rg">LinkedIn</a>
+        <a href="mailto:alejandro.ramosg14@tec.mx">Email</a>
+        <!-- TODO: add your ORCID link, e.g. <a href="https://orcid.org/0000-0000-0000-0000">ORCID</a> -->
+      </p>
+    </div>
+  </section>
+
+  <section class="block" id="research" aria-labelledby="research-title">
+    <div class="inner">
+      <h2 id="research-title">Research</h2>
+      <p class="section-lede">Neuro-symbolic models that predict antimicrobial resistance from genomic data, and stay reliable when clinical data are noisy.</p>
+
+      <ol class="papers" reversed>
+        <li>
+          <span class="year">2026</span>
+          <div>
+            <h3>BugIQ: a neurosymbolic graph neural network for inductive antimicrobial resistance</h3>
+            <p class="venue">39th IEEE International Symposium on Computer-Based Medical Systems (CBMS)</p>
+            <p class="award">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L18.6 13.4 L29 16 L18.6 18.6 L16 29 L13.4 18.6 L3 16 L13.4 13.4 Z" fill="#C8102E"/></svg>
+              IEEE TCCLS Best Paper Award
+            </p>
+            <p class="summary">Fuses ESM-2 protein language model embeddings with a knowledge graph of drug chemistry and gene ontology. A symbolic consistency loss makes it learn biological rules instead of memorizing graph structure, so it predicts resistance in genes never seen in training and keeps 72.66% AUC under simulated clinical sequencing noise.</p>
+            <!-- TODO: add the paper link, e.g. <p class="links"><a href="...">Paper</a></p> -->
+          </div>
+        </li>
+        <li>
+          <span class="year">2025</span>
+          <div>
+            <h3>FuNTB: a functional network clustering tool for the analysis of genome-wide genetic variants in <i>Mycobacterium tuberculosis</i></h3>
+            <p class="venue">Bioinformatics 41(7): btaf341</p>
+            <p class="summary">An open-source Python tool that turns annotated variants and clinical metadata into ranked, phenotype-centred gene networks. On 1,436 clinical isolates it recovered established resistance genes such as <i>rpoB</i> and <i>katG</i>.</p>
+            <p class="links"><a href="https://doi.org/10.1093/bioinformatics/btaf341">Read the paper</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="year">2025</span>
+          <div>
+            <h3>Multi-scale genomic signatures and machine learning for enhanced prediction of antimicrobial resistance</h3>
+            <p class="venue">38th IEEE International Symposium on Computer-Based Medical Systems (CBMS), Madrid</p>
+            <p class="summary">Compares classical machine learning, deep learning and TabTransformer models across genomic feature representations.</p>
+            <p class="links"><a href="https://ieeexplore.ieee.org/document/11058707">Read the paper</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="year">2023</span>
+          <div>
+            <h3>Genomic epidemiology analysis of drug-resistant <i>Mycobacterium tuberculosis</i> distributed in Mexico</h3>
+            <p class="venue">PLOS ONE 18(10): e0292965 (co-author)</p>
+            <p class="summary">I performed read mapping, variant calling and drug-resistance profiling for 85 clinical strains from 17 Mexican states.</p>
+            <p class="links"><a href="https://doi.org/10.1371/journal.pone.0292965">Read the paper</a></p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="talks">Talks: BugIQ at IEEE CBMS 2026, in the AI for Clinical Decision Support session, and at the II Encuentro de Microbiología (EMIC 2026) in Bogotá.</p>
+    </div>
+  </section>
+
+  <section class="block" id="engineering" aria-labelledby="engineering-title">
+    <div class="inner">
+      <h2 id="engineering-title">Engineering</h2>
+      <p class="section-lede">At ENTER Solutions I design and run AI systems on private infrastructure, with clear limits on what models are allowed to do.</p>
+
+      <dl class="work">
+        <div class="work-item">
+          <dt>A least-privilege gateway for a network-engineering agent</dt>
+          <dd>An LLM agent builds and tests network labs in Cisco Modeling Labs through an MCP gateway that exposes 15 of 51 tools, blocks destructive operations and logs every call. A 30-run evaluation mapped where it fails, including success claims it never verified, and set the priorities for the redesign.</dd>
+        </div>
+        <div class="work-item">
+          <dt>A work-logging assistant engineers use every day</dt>
+          <dd>A Webex assistant that 8 engineers use daily to log their work in Spanish or English. The model only interprets text; code validates every entry, and nothing is submitted without the user's confirmation. Python, FastAPI and PostgreSQL on OpenShift, covered by 353 automated tests.</dd>
+        </div>
+        <div class="work-item">
+          <dt>Answers from court files, cited to the page</dt>
+          <dd>A retrieval system over case files thousands of pages long that answers with page-level citations and shows the source PDF. It serves a quantized Gemma 4 on an NVIDIA DGX Spark at about one second to the first token.</dd>
+        </div>
+        <div class="work-item">
+          <dt>A GPU platform for AI workloads</dt>
+          <dd>Architecture of a platform with eight NVIDIA RTX PRO 6000 Blackwell GPUs on Cisco UCS servers running Red Hat OpenShift.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="code" aria-labelledby="code-title">
+    <div class="inner">
+      <h2 id="code-title">Open-source code</h2>
+      <p class="section-lede">Research code and tools on GitHub.</p>
+      <ul class="repos">
+        <li>
+          <a href="https://github.com/AxelRamosGarcia/MedKnowGraph">MedKnowGraph</a>
+          <p>Conversational agents driven by a medical knowledge graph that run automated interviews to support clinical diagnosis.</p>
+        </li>
+        <li>
+          <a href="https://github.com/AxelRamosGarcia/The-Anti-Microbial-resistance-prediction">Antimicrobial resistance prediction</a>
+          <p>Machine learning models that predict antibiotic resistance from genomic and metadata features.</p>
+        </li>
+        <li>
+          <a href="https://github.com/AxelRamosGarcia/Bio-Graphs">Bio-Graphs</a>
+          <p>Python scripts to visualize enzyme kinetics and other biological data.</p>
+        </li>
+        <li>
+          <a href="https://github.com/AxelRamosGarcia/Pangenome_Graphs">Pangenome graphs</a>
+          <p>Scripts to visualize the output of BPGA pangenome analyses.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="about" aria-labelledby="about-title">
+    <div class="inner">
+      <h2 id="about-title">About</h2>
+      <p class="section-lede">Trained as a bionics engineer, I moved into computer science to work where biology, data and AI meet.</p>
+
+      <div class="facts">
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li>PhD in Computer Science<span class="when">Tecnológico de Monterrey and Leibniz University Hannover, expected 2027</span></li>
+            <li>MSc in Computer Science<span class="when">Tecnológico de Monterrey, 2020</span></li>
+            <li>BEng in Bionics Engineering<span class="when">Instituto Politécnico Nacional, 2016</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <ul>
+            <li>NVIDIA-Certified Associate: Generative AI LLMs<span class="when">2026</span></li>
+            <li>NVIDIA-Certified Associate: AI Infrastructure and Operations<span class="when">2026</span></li>
+            <li>Cisco AI Technical Practitioner<span class="when">2026</span></li>
+            <li>Red Hat OpenShift Administration I and II<span class="when">Courses DO180 and DO280</span></li>
           </ul>
         </div>
       </div>
-    </nav>
 
-    <!-- Header -->
-    <header class="masthead">
-      <div class="container d-flex h-100 align-items-center">
-        <div class="mx-auto text-center">
-          <br></br>
-          <img class="circularimage" src="public/img/headshot.jpg" alt="madelinezhangheadshot.jpg" height="200">
-          <br><br><br>
-          <h1 class="mx-auto my-0 text-uppercase">Axel Alejandro Ramos García</h1>
-          <h2 class="text-white-50 mx-auto mt-2 mb-5">software engineer | lifelong learner | cat enthusiast </h2>
-          <a id="moreButton" href="#about" class="btn btn-primary js-scroll-trigger">More About Me</a>
-        </div>
-      </div>
-    </header>
-
-    <!-- About Section -->
-    <section class="about-section text-center">
-      <div id = "about" class="container">
-        <br><br>
-        <div class="row">
-          <div class="col-lg-8 mx-auto">
-            <h2 class="text-white mb-4">Hey there! I'm Maddy, a software engineer at <a href="https://health.google/">Google</a> and recent <a href="https://www.mit.edu/">MIT</a> grad. </h2>
-            <p class="text-white-50"> I'm a SWE in Google Health. I'm interested in building web apps, coding videogames, and teaching / tutoring (both coding and non-coding things!). <br /> <br />
-              I have previous experience both in industry as well as in research roles. For example, I've previously interned at Amazon, Microsoft, IBM and Morgan Stanley. Also, I was an undergraduate researcher at MIT D-Lab in the Mobile Technology Group.
-              Please see my <a href="https://madelinez820.github.io/madelinezhangresume.pdf">resume</a> (or continue scrolling down here) if you want to learn more about my past positions.
-               <br /> <br />
-              Above all, I am passionate about altruistic causes using technology. For example, at MIT, I served on the exec team of Code for Good Consulting, a club
-              that works with teams of MIT students to code and deliver pro-bono software-driven solutions to local nonprofits. Also, I mentored for MIT CodeIt (a weekly programming class at MIT for middle school girls and nonbinary students)
-              and was an instructor for Patrones Hermosos (a program for which we traveled to Aguascalientes, Mexico and taught high school girls computer science fundamentals, including web development, cryptography,and basic algorithms).
-              Finally, my research for MIT D-Lab went towards deploying a server that makes it easier for patients with pulmonary disease or diabetes
-              in rural parts of Southeast Asia to get diagnoses and treatment.
-              <br /> <br />
-              In my free time, I enjoy working out, singing (check out my a cappella group's videos <a href="https://www.youtube.com/c/MITSyncopasian/featured"> here</a>), traveling, puzzle hunting, playing board games, and watching cat videos :) 
-              <br><br><br><br><br><br><br>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-<!-- work experience section -->
-<section class="work-section bg-light">
-  <div class="container" id = "work">
-
-    <div class="work-title bg-black">
-    <!--title -->
-    <div class="row no-gutters bg-black mb-5 mb-lg-0">
-      <div class="workpadding">
-        <h2 class="text-white featured-text"> Selected Work Experience</h2>   
-        <br>
-          <p class="text-white-50">Please see my <a href="https://www.linkedin.com/in/madelinemzhang/">LinkedIn</a> for the complete list of my past work experiences.</p>   
-      </div>
-    </div>
-
-    <!--title -->
-    <div class="row justify-content-center no-gutters bg-black mb-5 mb-lg-0">
-      
-      <div class="col-lg-2 text-center">
-        <img class="circularlogo" src="public/img/googlelogo.png" alt="googlelogo.jpg" height="200">
-      </div>
-
-      <!--google-->
-      <div class="col-lg-10">
-        <div class="bg-black text-center h-100 project">
-          <div class="d-flex h-100">
-            <div class="project-text w-100 my-auto text-center text-lg-left">
-              <div class="workpadding">
-              <h4 class="text-white">Google</h4>
-              <h4 class="text-white">Software Engineer</h4>
-              <p class="text-white">Fall 2020 - present</p>
-              <ul class="mb-0 text-white-50">
-                <li>Software Engineer on the Google Health (Consumer, Screeners & Actions) team</li>
-              </ul>
-              </div>
-            </div>
-          </div>
+      <div class="offline">
+        <h3>Away from the keyboard</h3>
+        <!-- Personalize: add a piece you are learning, or a mission you are following. -->
+        <p>I play classical guitar and follow space exploration, which is why this page opens on a night sky.</p>
+        <div class="fretboard" aria-hidden="true">
+          <svg class="tuning" viewBox="0 0 14 132" focusable="false">
+          <text x="0" y="20">E</text>
+          <text x="0" y="40">A</text>
+          <text x="0" y="60">D</text>
+          <text x="0" y="80">G</text>
+          <text x="0" y="100">B</text>
+          <text x="0" y="120">e</text>
+          </svg>
+          <svg class="strings" viewBox="0 0 1000 132" preserveAspectRatio="none" focusable="false">
+          <g><line class="hit" x1="0" y1="16" x2="1000" y2="16"/><line class="s" x1="0" y1="16" x2="1000" y2="16" stroke-width="2.6" vector-effect="non-scaling-stroke"/></g>
+          <g><line class="hit" x1="0" y1="36" x2="1000" y2="36"/><line class="s" x1="0" y1="36" x2="1000" y2="36" stroke-width="2.2" vector-effect="non-scaling-stroke"/></g>
+          <g><line class="hit" x1="0" y1="56" x2="1000" y2="56"/><line class="s" x1="0" y1="56" x2="1000" y2="56" stroke-width="1.8" vector-effect="non-scaling-stroke"/></g>
+          <g><line class="hit" x1="0" y1="76" x2="1000" y2="76"/><line class="s" x1="0" y1="76" x2="1000" y2="76" stroke-width="1.3" vector-effect="non-scaling-stroke"/></g>
+          <g><line class="hit" x1="0" y1="96" x2="1000" y2="96"/><line class="s" x1="0" y1="96" x2="1000" y2="96" stroke-width="1.0" vector-effect="non-scaling-stroke"/></g>
+          <g><line class="hit" x1="0" y1="116" x2="1000" y2="116"/><line class="s" x1="0" y1="116" x2="1000" y2="116" stroke-width="0.8" vector-effect="non-scaling-stroke"/></g>
+          </svg>
         </div>
       </div>
     </div>
-          <!--amazon -->
-    <div class="row justify-content-center no-gutters bg-black mb-5 mb-lg-0"> 
-      <div class="col-lg-2 text-center">
-        <img class="circularlogo" src="public/img/amazonlogo.png" alt="amazon.png" height="200">
-      </div>
-
-      <div class="col-lg-10">
-        <div class="bg-black text-center h-100 project">
-          <div class="d-flex h-100">
-            <div class="project-text w-100 my-auto text-center text-lg-left">
-              <div class="workpadding">
-              <h4 class="text-white">Amazon</h4>
-              <h4 class="text-white">Software Development Engineer Intern</h4>
-              <p class="text-white">Summer 2020</p>
-              <ul class="mb-0 text-white-50">
-                <li>Worked on clustering trending news for Alexa Search content recommendation using SpaCy and NLP </li>
-                <li>Implemented coverage calculation comparison between Google Trends and Alexa Web news</li>
-              </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> 
-    </div>
-    <!--ibm -->
-    <div class="row justify-content-center no-gutters bg-black mb-5 mb-lg-0"> 
-      <div class="col-lg-2 text-center">
-        <img class="circularlogo" src="public/img/ibmlogo.png" alt="ibm.png" height="200">
-      </div>
-
-      <div class="col-lg-10">
-        <div class="bg-black text-center h-100 project">
-          <div class="d-flex h-100">
-            <div class="project-text w-100 my-auto text-center text-lg-left">
-              <div class="workpadding">
-              <h4 class="text-white">IBM</h4>
-              <h4 class="text-white">Software Developer Intern</h4>
-              <p class="text-white">Spring 2020</p>
-              <ul class="mb-0 text-white-50">
-                <li> Built Selenium and Javascript test framework for IBM Planning Analytics (TM1 Web) </li>
-              </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> 
-    </div>
-
-        <!--microsoft -->
-        <div class="row justify-content-center no-gutters bg-black mb-5 mb-lg-0"> 
-          <div class="col-lg-2 text-center">
-            <img class="circularlogo" src="public/img/microsoftlogo.png" alt="microsoft.png" height="200">
-          </div>
-    
-          <div class="col-lg-10">
-            <div class="bg-black text-center h-100 project">
-              <div class="d-flex h-100">
-                <div class="project-text w-100 my-auto text-center text-lg-left">
-                  <div class="workpadding">
-                  <h4 class="text-white">Microsoft</h4>
-                  <h4 class="text-white">Software Engineering Intern</h4>
-                  <p class="text-white">Winter 2019 & Winter 2020</p>
-                  <ul class="mb-0 text-white-50">
-                    <li> Wrote Roslyn (.NET Compiler Platform) analyzers for C# and Visual Basic for Visual Studio </li>
-                  </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div> 
-        </div>
-
-        <!--morgan stanley -->
-        <div class="row justify-content-center no-gutters bg-black mb-5 mb-lg-0"> 
-          <div class="col-lg-2 text-center">
-            <img class="circularlogo" src="public/img/morganstanley.jpg" alt="morganstanley.jpg" height="200">
-          </div>
-    
-          <div class="col-lg-10">
-            <div class="bg-black text-center h-100 project">
-              <div class="d-flex h-100">
-                <div class="project-text w-100 my-auto text-center text-lg-left">
-                  <div class="workpadding">
-                  <h4 class="text-white">Morgan Stanley</h4>
-                  <h4 class="text-white">Summer Technology Analyst</h4>
-                  <p class="text-white">Summer 2019</p>
-                  <ul class="mb-0 text-white-50">
-                    <li> Coded Qlikview dashboard and designed data model schema for trade liquidity calculations </li>
-                     <li> Programmed Python cursor tool to extract trade records from SQL database into Pandas </li>
-                  </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div> 
-        </div>
-
-        <!--mit d-lab -->
-        <div class="row justify-content-center no-gutters bg-black mb-5 mb-lg-0"> 
-          <div class="col-lg-2 text-center">
-            <img class="circularlogo" src="public/img/mit.png" alt="mit.png" height="200">
-          </div>
-    
-          <div class="col-lg-10">
-            <div class="bg-black text-center h-100 project">
-              <div class="d-flex h-100">
-                <div class="project-text w-100 my-auto text-center text-lg-left">
-                  <div class="workpadding">
-                  <h4 class="text-white">MIT D-Lab</h4>
-                  <h4 class="text-white">Undergraduate Researcher</h4>
-                  <p class="text-white">Fall 2018 - Fall 2019</p>
-                  <ul class="mb-0 text-white-50">
-                    <li> Created Django server to interface with an Android app and Raspberry Pi to collect and analyze patient health statistics </li>
-                     <li> Implemented Bayesian modeling algorithms in the server’s backend to diagnose pulmonary disease </li>
-                  </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div> 
-        </div>
-  </div>
-</div>
   </section>
+</main>
 
-    <!-- Projects Section -->
-    <section class="projects-section bg-light">
-      <div class="container"id="projects">
-        <br><br>
-        
-            <div class="workpadding">
-              <h2 class="text-black featured-text"> Projects</h2>   
-              <br>
-                <p class="text-black-50 mb-0">Below are some of the projects I've worked on for fun :).</p>   
-            </div>
+<footer>
+  <div class="inner">
+    <span>Axel Alejandro Ramos García, Mexico City. Last updated December 2026.</span>
+    <nav aria-label="Contact">
+      <a href="mailto:alejandro.ramosg14@tec.mx">Email</a>
+      <a href="https://github.com/AxelRamosGarcia">GitHub</a>
+      <a href="https://www.linkedin.com/in/axel-alejandro-rg">LinkedIn</a>
+      <a href="cv.pdf">CV</a>
+    </nav>
+  </div>
+</footer>
 
-        <div class="bg-black">   <!-- this div hides the weird white spaces between some projects in mobile -->
-
-      <!-- Project 10 Escape It - Valentine --> 
-      <div class="row justify-content-center no-gutters">
-        <div class="col-lg-6 bg-black">
-          <img class="img-fluid" src="public/img/escapeitvalentine.png" alt="Project10Image">
-        </div>
-        <div class="col-lg-6 order-lg-first">
-          <div class="bg-black text-center h-100 project">
-            <div class="d-flex h-100">
-              <div class="project-text w-100 my-auto text-center text-lg-right">
-                <h4 class="text-white">Escape It - Valentine's Day </h4>
-                <p class="mb-0 text-white-50">Solve puzzles to salvage your romantic date! A virtual escape room built for <a href="https://www.escapeit.xyz/">escapeit.xyz</a>.</p>
-        
-                <div></div>
-                <a href="https://valentine.escapeit.xyz/" class="btn">Play it</a>
-                <a href="https://www.escapeit.xyz/" class="btn">ESCAPE IT</a>
-                <hr class="d-none d-lg-block mb-0 mr-0">  
-              </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 9 PacMeow-->
-        <div class="row justify-content-center no-gutters mb-5 mb-lg-0">
-          <div class="col-lg-6 bg-black">
-            <img class="img-fluid" src="public/img/pacmeow.jpg" alt="Project9Image">
-          </div>
-          <div class="col-lg-6">
-            <div class="bg-black text-center h-100 project">
-              <div class="d-flex h-100">
-                <div class="project-text w-100 my-auto text-center text-lg-left">
-                  <h4 class="text-white">PacMeow</h4>
-                  <p class="mb-0 text-white-50">A custom version of Pacman I made for my boyfriend (based on 
-                    <a href='https://github.com/SteveDunn/Pacman'>this</a> repo) with personalized references to some of our memories together. 
-</p>
-
-                    <div>
-                      <a href="http://kris-pacmeow.herokuapp.com/" class="btn">Play It</a>
-                      <a href="https://github.com/madelinez820/kris-pacmeow" class="btn">Source Code</a>
-                      </div>
-                      <hr class="d-none d-lg-block mb-0 ml-0">
-                  </div>
-                </div>
-              </div>
-            </div>
-            </div>
-
-          <!-- Project 8 HIITify--> 
-          <div class="row justify-content-center no-gutters">
-            <div class="col-lg-6 bg-black">
-              <img class="img-fluid" src="public/img/hiitify.png" alt="Project8Image">
-            </div>
-            <div class="col-lg-6 order-lg-first">
-              <div class="bg-black text-center h-100 project">
-                <div class="d-flex h-100">
-                  <div class="project-text w-100 my-auto text-center text-lg-right">
-                    <h4 class="text-white">HIITify</h4>
-                    <p class="mb-0 text-white-50">A Chrome extension that customizes your favorite Spotify songs to match your HIIT workout with custom BPMs for workout and rest intervals.</p>
-            
-                    <div></div>
-                    <a href="https://chrome.google.com/webstore/detail/hiitify/bepaliaolnpicokhibkbcoinelekeafa?hl=en" class="btn">Access it</a>
-                    <a href="https://github.com/madelinez820/HIITify" class="btn">Source Code</a>
-                    <hr class="d-none d-lg-block mb-0 mr-0">  
-                  </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          <!-- Project 7 Project XYA-->
-          <div class="row justify-content-center no-gutters mb-lg-0">
-            <div class="col-lg-6 bg-black">
-              <img class="img-fluid" src="public/img/projectxya.png" alt="Project7Image">
-            </div>
-            <div class="col-lg-6">
-              <div class="bg-black text-center h-100 project">
-                <div class="d-flex h-100">
-                  <div class="project-text w-100 my-auto text-center text-lg-left">
-                    <h4 class="text-white">Project XYA</h4>
-                    <p class="mb-0 text-white-50">An escape the room VR game. Solve puzzles scattered around the rooms to escape, while picking up clues to your identity along the way.
-  </p>
-                    <hr class="d-none d-lg-block mb-0 ml-0">
-                  </div>
-                </div>
-              </div>
-            </div>
-            </div>
-
-          <!-- Project 6 Foosrank--> 
-          <div class="row justify-content-center no-gutters">
-            <div class="col-lg-6 bg-white">
-              <img class="img-fluid" src="public/img/foosrank.png" alt="Project6Image">
-            </div>
-            <div class="col-lg-6 order-lg-first">
-              <div class="bg-black text-center h-100 project">
-                <div class="d-flex h-100">
-                  <div class="project-text w-100 my-auto text-center text-lg-right">
-                    <h4 class="text-white">Foosrank</h4>
-                    <p class="mb-0 text-white-50">An ELO-based webapp that stores foosball players’ info & statistics & computes rankings</p>
-                    <a href="https://foosrank-9e12f.firebaseapp.com" class="btn">Access it</a>
-                    <a href="https://github.com/kristian-georgiev/FoosRank" class="btn">Source Code</a>
-                    <hr class="d-none d-lg-block mb-0 mr-0">
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 5 Row Great Barrier Grief-->
-          <div class="row justify-content-center no-gutters mb-5 mb-lg-0">
-            <div class="col-lg-6 bg-black">
-              <img class="img-fluid" src="public/img/greatbarriergrief.png" alt="Project5Image">
-            </div>
-            <div class="col-lg-6">
-              <div class="bg-black text-center h-100 project">
-                <div class="d-flex h-100">
-                  <div class="project-text w-100 my-auto text-center text-lg-left">
-                    <h4 class="text-white">The Great Barrier Grief</h4>
-                    <p class="mb-0 text-white-50">A VR experience viewable on Oculus Rift that raises awareness of the adverse effects of global warming on the oceans and barrier reefs.</p>
-                    <a href="https://www.youtube.com/watch?v=pkQ4XjiK1b8&feature=youtu.be" class="btn">Watch the trailer</a>
-                    <hr class="d-none d-lg-block mb-0 ml-0">
-                  </div>
-                </div>
-              </div>
-            </div>
-            </div>
-          <!-- Project 4 Zumurrod--> 
-          <div class="row justify-content-center no-gutters">
-            <div class="col-lg-6 bg-black">
-              <img class="img-fluid" src="public/img/zumurrod.png" alt="Project4Image">
-            </div>
-            <div class="col-lg-6 order-lg-first">
-              <div class="bg-black text-center h-100 project">
-                <div class="d-flex h-100">
-                  <div class="project-text w-100 my-auto text-center text-lg-right">
-                    <h4 class="text-white">Zumurrod</h4>
-                    <p class="mb-0 text-white-50">A VR game that explores the concept of vertigo to enhance player enjoyment and the game mechanic </p>
-                    <hr class="d-none d-lg-block mb-0 mr-0">
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3 Uprooted -->
-          <div class="row justify-content-center no-gutters mb-5 mb-lg-0">
-            <div class="col-lg-6 bg-black">
-              <img class="img-fluid" src="public/img/uprooted.png" alt="Project3Image">
-            </div>
-            <div class="col-lg-6">
-              <div class="bg-black text-center h-100 project">
-                <div class="d-flex h-100">
-                  <div class="project-text w-100 my-auto text-center text-lg-left">
-                    <h4 class="text-white">Uprooted</h4>
-                    <p class="mb-0 text-white-50">A webapp that helps pairs MIT students who want a new place to stay with hosts who have temporarily vacant rooms available.</p>
-                    <hr class="d-none d-lg-block mb-0 ml-0">
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Project 2 Uncontrollable Attraction -->
-          <div class="row justify-content-center no-gutters">
-            <div class="col-lg-6 bg-black">
-              <img class="img-fluid" src="public/img/uncontrollableattraction.png" alt="Project2Image">
-            </div>
-            <div class="col-lg-6 order-lg-first">
-              <div class="bg-black text-center h-100 project">
-                <div class="d-flex h-100">
-                  <div class="project-text w-100 my-auto text-center text-lg-right">
-                    <h4 class="text-white">Uncontrollable Attraction</h4>
-                    <p class="mb-0 text-white-50">A 2D platformer built with Unity with a game mechanic based on the changing direction of gravity in a malfunctioning space core. </p>
-                    <hr class="d-none d-lg-block mb-0 mr-0">
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-
-          <!-- Project 1 Helptrail -->
-          <div class="row justify-content-center no-gutters mb-5 mb-lg-0">
-            <div class="col-lg-6 bg-white">
-              <img class="img-fluid" src="public/img/helptrail.png" alt="Project1Image">
-            </div>
-            <div class="col-lg-6">
-              <div class="bg-black text-center h-100 project">
-                <div class="d-flex h-100">
-                  <div class="project-text w-100 my-auto text-center text-lg-left">
-                    <h4 class="text-white">HelpTrail</h4>
-                    <p class="mb-0 text-white-50">An app built at HackMIT that uses the Facebook and Google Maps APIs and crowd-sourcing to optimize disaster relief transfers from NGO supply sources to people in need.</p>
-                    <a href="https://github.com/Sinoff/chain-of-volunteers" class="btn">Source code</a>
-                    <hr class="d-none d-lg-block mb-0 ml-0">
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 0 Елмаз и стъкло -->
-          <div class="row justify-content-center no-gutters">
-            <div class="col-lg-6 bg-white">
-              <img class="img-fluid" src="public/img/elmazistuklo.png" alt="Project0Image">
-            </div>
-            <div class="col-lg-6 order-lg-first">
-              <div class="bg-black text-center h-100 project">
-                <div class="d-flex h-100">
-                  <div class="project-text w-100 my-auto text-center text-lg-right">
-                    <h4 class="text-white">Елмаз и стъкло (БТР) </h4>
-                    <p class="mb-0 text-white-50">A piano arrangement of a song that I made using javascript and Vexflow to render the notes. </p>
-                    <a href="https://github.com/madelinez820/elmaz_i_stuklo" class="btn">Source code</a>
-                    <hr class="d-none d-lg-block mb-0 mr-0">
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 10 Bumble Color Changer -->
-          <div class="row justify-content-center no-gutters mb-5 mb-lg-0">
-            <div class="col-lg-6 bg-white">
-              <img class="img-fluid" src="public/img/bumblecolorchange.jpg" alt="Project10Image">
-            </div>
-            <div class="col-lg-6">
-              <div class="bg-black text-center h-100 project">
-                <div class="d-flex h-100">
-                  <div class="project-text w-100 my-auto text-center text-lg-left">
-                    <h4 class="text-white">Bumble Color Change</h4>
-                    <p class="mb-0 text-white-50">A Google Chrome extension that allows you to customize the background color of incoming Bumble messages for better accessibility / user experience. </p>
-                    <a href="https://chrome.google.com/webstore/detail/bumble-color-change/blhdbcdmicdfgjchkleidopecnjafhld/overview" class="btn">Access it</a>
-                    <hr class="d-none d-lg-block mb-0 ml-0">
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-
-    <section id="signup" class="contact-section bg-black"> 
-      <div class="container">
-        <div class="row">
-          <div class="col-md-10 col-lg-8 mx-auto text-center">
-
-            <i class="far fa-paper-plane fa-2x mb-2 text-white"></i>
-            <h2 class="text-white mb-5">Connect with me!</h2>
-            <br><br>
-
-          </div>
-        </div>
-      </div>
-
-      <div class="container">
-
-        <div class="row">
-
-          <div class="col-md-4 mb-3 mb-md-0">
-            <div class="card py-4 h-100">
-              <div class="card-body text-center">
-                <i class="fas fa-envelope text-primary mb-2"></i>
-                <h4 class="text-uppercase m-0">Email</h4>
-                <hr class="my-4">
-                <div class="small text-black-50">
-                  <a href="mailto:madeline.m.zhang@gmail.com">madeline.m.zhang@gmail.com</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4 mb-3 mb-md-0">
-            <div class="card py-4 h-100">
-              <div class="card-body text-center">
-                <i class="fas fa-user-friends text-primary mb-2"></i>
-                <h4 class="text-uppercase m-0">Socials</h4>
-                <hr class="my-4">
-                <div class="social">
-                  <a href="https://www.linkedin.com/in/madelinemzhang/" class="mx-2">
-                    <i class="fab fa-linkedin iconbig"></i>
-                  </a>
-                  <a href="https://github.com/madelinez820" class="mx-2">
-                    <i class="fab fa-github iconbig"></i>
-                  </a>
-                  <a href="https://www.instagram.com/madeline.m.zhang/" class="mx-2">
-                    <i class="fab fa-instagram iconbig"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4 mb-3 mb-md-0">
-            <div class="card py-4 h-100">
-              <div class="card-body text-center">
-                <i class="fas fa-mobile-alt text-primary mb-2"></i>
-                <h4 class="text-uppercase m-0">Phone</h4>
-                <hr class="my-4">
-                <div class="small text-black-50">
-                  +1 (857) 626-6925
-                </div>
-              </div>
-            </div>
-          </div>
-
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-black small text-center text-white-50">
-      <div class="container">
-        &copy; 2020 Madeline M. Zhang
-      </div>
-    </footer>
-    </div>
-
-    <!-- Bootstrap core JavaScript -->
-    <script src="public/vendor/jquery/jquery.min.js"></script>
-    <script src="public/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Plugin JavaScript -->
-    <script src="public/vendor/jquery-easing/jquery.easing.min.js"></script>
-
-    <!-- Custom scripts for this template -->
-    <script src="public/js/grayscale.min.js"></script>
-    <script>
-      $("#resume-button").css('visibility','visible')
-      
-      </script>
-
-  </body>
-
+<script>
+  // Background stars: deterministic, so the sky looks the same on every visit.
+  (function () {
+    var field = document.getElementById("field");
+    var sky = document.getElementById("sky");
+    if (!field || !sky) return;
+    var seed = 20261211;
+    function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var ns = "http://www.w3.org/2000/svg";
+    for (var i = 0; i < 180; i++) {
+      var c = document.createElementNS(ns, "circle");
+      var bright = rand() > 0.93;
+      c.setAttribute("cx", (rand() * 800).toFixed(1));
+      c.setAttribute("cy", (rand() * 600).toFixed(1));
+      c.setAttribute("r", (bright ? 1.0 + rand() * 0.6 : 0.3 + rand() * 0.55).toFixed(2));
+      c.setAttribute("opacity", (0.2 + rand() * 0.55).toFixed(2));
+      field.appendChild(c);
+    }
+    // On narrow screens, frame the constellations instead of the whole sky.
+    var narrow = window.matchMedia("(max-width: 760px)");
+    function frame() { sky.setAttribute("viewBox", narrow.matches ? "320 95 500 400" : "0 0 800 600"); }
+    frame();
+    if (narrow.addEventListener) narrow.addEventListener("change", frame);
+  })();
+</script>
+</body>
 </html>
